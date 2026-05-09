@@ -1,0 +1,102 @@
+{
+  "project": "wallpaper_calendar",
+  "timestamp": "2026-05-09T14:23:45+08:00",
+  "scan_mode": "module_scan",
+  "root_claude_md": "./CLAUDE.md",
+  "modules": [
+    {
+      "path": "app/",
+      "claude_md": "./app/CLAUDE.md",
+      "language": "Python",
+      "responsibility": "应用核心包：UI组件、数据层、调度器、壁纸切换",
+      "entry": "main.py",
+      "source_files": [
+        "app/__init__.py",
+        "app/calendar_view.py",
+        "app/database.py",
+        "app/image_pool.py",
+        "app/main_window.py",
+        "app/scheduler.py",
+        "app/settings_dialog.py",
+        "app/wallpaper.py"
+      ],
+      "interfaces": {
+        "classes": [
+          "Database",
+          "WallpaperScheduler",
+          "MainWindow",
+          "CalendarView",
+          "CalendarCell",
+          "ImagePoolPanel",
+          "ImageListWidget",
+          "SettingsDialog"
+        ],
+        "functions": [
+          "set_wallpaper()",
+          "restore_default_wallpaper()"
+        ],
+        "signals": [
+          "schedule_changed(str, str, str)",
+          "schedule_removed(str, str)",
+          "date_clicked(date)",
+          "image_folder_changed(str)",
+          "wallpaper_changed(str)",
+          "status_updated(str)",
+          "settings_changed(dict)"
+        ]
+      },
+      "tests": {
+        "exists": false,
+        "paths": []
+      },
+      "config_files": [
+        "requirements.txt",
+        "壁纸日历.spec"
+      ],
+      "important_paths": [
+        "app/database.py:Database._get_conn()",
+        "app/database.py:Database.initialize()",
+        "app/scheduler.py:WallpaperScheduler._check_and_switch()",
+        "app/wallpaper.py:set_wallpaper()",
+        "app/main_window.py:MainWindow.closeEvent()",
+        "app/calendar_view.py:CalendarView.dropEvent()",
+        "app/image_pool.py:ImageListWidget.startDrag()"
+      ]
+    }
+  ],
+  "coverage": {
+    "estimated_total_files": 9,
+    "scanned_files": 9,
+    "percentage": 100,
+    "skipped": {
+      "__pycache__/": "编译缓存",
+      ".venv/": "虚拟环境"
+    },
+    "modules_summary": {
+      "app/": {
+        "scanned": 8,
+        "total": 8,
+        "gaps": []
+      }
+    }
+  },
+  "gaps": [
+    {
+      "type": "tests",
+      "module": "app/",
+      "description": "项目不包含任何自动化测试文件",
+      "priority": "medium"
+    },
+    {
+      "type": "tooling",
+      "description": "无 linter/formatter 配置（如 ruff、black、mypy）",
+      "priority": "low"
+    },
+    {
+      "type": "packaging",
+      "description": "缺少 pyproject.toml，仅 requirements.txt",
+      "priority": "low"
+    }
+  ],
+  "truncated": false
+}
